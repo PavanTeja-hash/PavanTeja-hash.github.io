@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavan Teja — Machine Learning Engineer</title>
+<meta name="description" content="Final-year CS student building and deploying end-to-end machine learning systems. MediRisk, LendIQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08080A;
+  --ink-2:#101015;
+  --ink-3:#17171E;
+  --line:#242430;
+  --text:#EDEDF2;
+  --muted:#8C8C9C;
+  --gold:#D9B65F;
+  --slate:#6E8FC4;
+  --pad:clamp(1.25rem,5vw,6rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- grain + glow atmosphere ---------- */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(900px 500px at 78% 8%, rgba(217,182,95,.07), transparent 60%),
+             radial-gradient(700px 500px at 10% 70%, rgba(110,143,196,.06), transparent 60%);
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem var(--pad);
+  background:rgba(8,8,10,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+nav.scrolled{border-bottom-color:var(--line)}
+.mark{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.16em;color:var(--gold)}
+.nav-links{display:flex;gap:1.75rem;font-size:.82rem;letter-spacing:.04em}
+.nav-links a{color:var(--muted);transition:color .25s;position:relative}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;height:1px;width:0;
+  background:var(--gold);transition:width .3s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:680px){.nav-links{gap:1.1rem;font-size:.75rem}}
+
+/* ---------- layout ---------- */
+section{padding:clamp(4rem,10vh,7rem) var(--pad);position:relative;z-index:2}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--line);max-width:180px}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100svh;display:grid;align-content:center;
+  grid-template-columns:1.35fr .65fr;gap:clamp(2rem,5vw,4rem);
+  padding-top:7rem;
+}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:6rem}}
+.hero h1{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(2.9rem,8.5vw,6.4rem);line-height:.94;letter-spacing:-.025em;
+}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero .role{
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:1.6rem;
+}
+.hero p.lede{
+  max-width:46ch;margin-top:1.8rem;color:var(--muted);
+  font-size:clamp(.98rem,1.6vw,1.1rem);
+}
+.hero p.lede strong{color:var(--text);font-weight:400}
+
+/* portrait — duotone + halftone screen */
+.portrait{position:relative;align-self:center;justify-self:center;max-width:290px;width:100%}
+.portrait-frame{
+  position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;
+  border:1px solid var(--line);
+}
+.portrait-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(1) contrast(1.22) brightness(.82);
+  transition:filter .6s ease, transform .6s ease;
+}
+.portrait-frame::after{ /* dot screen */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at center, rgba(8,8,10,.85) 1px, transparent 1.6px);
+  background-size:4px 4px;
+  transition:opacity .6s ease;
+}
+.portrait-frame::before{ /* gold/slate duotone wash */
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(160deg, rgba(217,182,95,.30), rgba(110,143,196,.28));
+  mix-blend-mode:overlay;transition:opacity .6s ease;
+}
+.portrait:hover .portrait-frame img{filter:grayscale(.15) contrast(1.05) brightness(1);transform:scale(1.02)}
+.portrait:hover .portrait-frame::after{opacity:.15}
+.portrait:hover .portrait-frame::before{opacity:.35}
+.portrait-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.14em;
+  color:var(--muted);margin-top:.85rem;text-align:center;
+}
+
+/* ---------- signature: threshold widget ---------- */
+.thresh{
+  margin-top:3rem;border:1px solid var(--line);background:var(--ink-2);
+  border-radius:3px;padding:clamp(1.2rem,3vw,1.9rem);max-width:620px;
+}
+.thresh-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem}
+.thresh-head h3{
+  font-family:'Inter',sans-serif;font-weight:500;font-size:.95rem;letter-spacing:.01em;
+}
+.thresh-head span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.thresh-val{
+  font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:.82rem;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);
+  margin:1.6rem 0 1.1rem;border-radius:2px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--ink);cursor:grab;
+  box-shadow:0 0 0 1px var(--gold);
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--gold);
+  border:3px solid var(--ink);cursor:grab;box-shadow:0 0 0 1px var(--gold);
+}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.4rem}
+.readout div{border-left:1px solid var(--line);padding-left:.85rem}
+.readout .k{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);
+}
+.readout .v{
+  font-family:'Fraunces',serif;font-size:clamp(1.35rem,3.4vw,1.8rem);
+  font-weight:500;margin-top:.15rem;font-variant-numeric:tabular-nums;
+}
+.readout .v.caught{color:var(--gold)}
+.thresh-note{
+  margin-top:1.2rem;font-size:.76rem;color:var(--muted);line-height:1.55;
+  border-top:1px solid var(--line);padding-top:.9rem;
+}
+.thresh-note b{color:var(--slate);font-weight:500}
+
+/* ---------- projects ---------- */
+.project{
+  border-top:1px solid var(--line);padding:2.6rem 0;
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,4vw,3rem);
+}
+@media(max-width:760px){.project{grid-template-columns:1fr;gap:1rem}}
+.project-idx{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);
+  letter-spacing:.1em;padding-top:.6rem;
+}
+.project h3{
+  font-family:'Fraunces',serif;font-weight:400;
+  font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.1;letter-spacing:-.015em;
+}
+.project .sub{color:var(--slate);font-size:.9rem;margin-top:.5rem;letter-spacing:.01em}
+.project .desc{color:var(--muted);margin-top:1.1rem;max-width:62ch;font-size:.96rem}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.6rem}
+.stat .n{
+  font-family:'Fraunces',serif;font-size:1.55rem;font-weight:500;color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.stat .l{
+  font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:.1rem;
+}
+.stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5rem}
+.stack span{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+  border:1px solid var(--line);padding:.28rem .6rem;border-radius:2px;
+}
+.actions{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap}
+.btn{
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.09em;
+  padding:.62rem 1.15rem;border:1px solid var(--line);border-radius:2px;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn.solid{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500}
+.btn.solid:hover{background:transparent;color:var(--gold)}
+.more{
+  margin-top:1.4rem;border-left:2px solid var(--line);padding-left:1.1rem;
+  display:none;color:var(--muted);font-size:.92rem;
+}
+.more.open{display:block;animation:fade .45s ease}
+.more li{margin-bottom:.6rem;list-style:none;position:relative;padding-left:1rem}
+.more li::before{content:'—';position:absolute;left:0;color:var(--slate)}
+.toggle{
+  background:none;border:none;color:var(--slate);cursor:pointer;margin-top:1.2rem;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.09em;
+  display:flex;align-items:center;gap:.45rem;padding:0;
+}
+.toggle:hover{color:var(--gold)}
+.toggle .chev{transition:transform .3s;display:inline-block}
+.toggle.open .chev{transform:rotate(90deg)}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- about / skills ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:1.1rem;max-width:56ch}
+.about p strong{color:var(--text);font-weight:400}
+.skill-group{margin-bottom:1.6rem}
+.skill-group h4{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:.65rem;font-weight:500;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{
+  font-size:.82rem;color:var(--muted);border:1px solid var(--line);
+  padding:.3rem .7rem;border-radius:2px;transition:all .22s;
+}
+.chips span:hover{border-color:var(--slate);color:var(--text)}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line);text-align:center}
+.contact h2{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(2.1rem,6.5vw,4rem);line-height:1.05;letter-spacing:-.02em;
+}
+.contact h2 em{font-style:italic;color:var(--gold)}
+.contact .links{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:2.2rem}
+footer{
+  padding:2rem var(--pad);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+  letter-spacing:.06em;position:relative;z-index:2;
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="mark">PT—2027</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <div class="role">Machine Learning Engineer</div>
+    <h1>Maddineni<br>Pavan <em>Teja</em></h1>
+    <p class="lede">
+      Final-year Computer Science student at NMIT Bengaluru. I build machine learning
+      systems that go past the accuracy score — <strong>the interesting decision is
+      almost never which model, it's where you draw the line.</strong>
+    </p>
+
+    <!-- SIGNATURE INTERACTION -->
+    <div class="thresh">
+      <div class="thresh-head">
+        <h3>Where do you draw the line?</h3>
+        <span class="thresh-val">threshold = <b id="tv">0.50</b></span>
+      </div>
+      <input type="range" id="slider" min="10" max="90" value="50" step="1"
+             aria-label="Classification threshold">
+      <div class="readout">
+        <div><div class="k">Accuracy</div><div class="v" id="acc">86%</div></div>
+        <div><div class="k">Recall</div><div class="v" id="rec">21%</div></div>
+        <div><div class="k">Cases caught</div><div class="v caught" id="cau">1,488</div></div>
+      </div>
+      <p class="thresh-note">
+        From <b>MediRisk</b>. At the default 0.50 cut-off the model looked excellent —
+        86% accuracy — while missing four out of five diabetics in the data.
+        Moving the threshold found <b>5,677 of 7,054</b> true cases instead of 1,488.
+        Same model. Different line. <span style="opacity:.7">(Endpoints measured; the curve between them is illustrative.)</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="portrait">
+    <div class="portrait-frame">
+      <img src="pavan.jpg" alt="Portrait of Maddineni Pavan Teja">
+    </div>
+    <div class="portrait-tag">BENGALURU · CSE '27</div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="eyebrow rv">Selected work</div>
+
+  <article class="project rv">
+    <div class="project-idx">01</div>
+    <div>
+      <h3>MediRisk</h3>
+      <div class="sub">Explainable AI for multi-disease risk screening</div>
+      <p class="desc">
+        A screening system that predicts diabetes and heart-disease risk from one set of
+        measurements, then explains each prediction in plain English. Built to be used by
+        someone who isn't a data scientist.
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n">320K+</div><div class="l">Patient records</div></div>
+        <div class="stat"><div class="n">0.83</div><div class="l">ROC-AUC</div></div>
+        <div class="stat"><div class="n">80.5%</div><div class="l">Recall after tuning</div></div>
+      </div>
+      <div class="stack">
+        <span>Python</span><span>Scikit-learn</span><span>TensorFlow</span>
+        <span>SHAP</span><span>LIME</span><span>Gemini API</span><span>Streamlit</span>
+      </div>
+      <button class="toggle" data-t="m1"><span class="chev">›</span> How it was built</button>
+      <ul class="more" id="m1">
+        <li>Validated the clinical premise from the data itself — measured a 3.0× relative risk of heart disease among diabetics rather than citing it.</li>
+        <li>Benchmarked Logistic Regression, Linear SVM, Gradient Boosting and a Keras neural network through one pipeline: cleaning, EDA, feature engineering, stratified 64/16/20 split, selective SMOTE, 5-fold CV, GridSearchCV.</li>
+        <li>Gradient Boosting won at 0.83 ROC-AUC, stable to ±0.003 across folds.</li>
+        <li>Found the best-AUC model caught only 21% of diabetics at the default threshold — re-tuned on a held-out validation set to reach 80.5% recall.</li>
+        <li>SHAP and LIME for per-patient explanations; prompt-engineered an LLM to turn SHAP output into readable patient reports.</li>
+        <li>Deployed with a screening-cost analysis quantifying the recall-versus-capacity trade-off.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn solid" href="https://medirisk-xai.streamlit.app" target="_blank" rel="noopener">Open live demo ↗</a>
+        <a class="btn" href="https://github.com/PavanTeja-hash/Medirisk-XAI" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="project rv">
+    <div class="project-idx">02</div>
+    <div>
+      <h3>LendIQ</h3>
+      <div class="sub">Credit-risk assessment and loss minimisation</div>
+      <p class="desc">
+        A lending decision-support tool. The question isn't "how accurate is the model" —
+        it's which applicants to approve when rejecting a good borrower and approving a
+        defaulter cost the business very different amounts.
+      </p>
+      <div class="stats">
+        <div class="stat"><div class="n">32,581</div><div class="l">Loan records</div></div>
+        <div class="stat"><div class="n">0.84</div><div class="l">F1 score</div></div>
+        <div class="stat"><div class="n">79%</div><div class="l">Recall on defaulters</div></div>
+      </div>
+      <div class="stack">
+        <span>Python</span><span>Pandas</span><span>Scikit-learn</span>
+        <span>XGBoost</span><span>Streamlit</span>
+      </div>
+      <button class="toggle" data-t="m2"><span class="chev">›</span> How it was built</button>
+      <ul class="more" id="m2">
+        <li>Benchmarked Logistic Regression, Random Forest and XGBoost through a full pipeline — cleaning, EDA, feature engineering, 5-fold CV, GridSearchCV.</li>
+        <li>Quantified the asymmetric cost of a false positive versus a false negative, then tuned the decision threshold against that cost function rather than against accuracy.</li>
+        <li>Analysed feature importance to surface the strongest risk drivers in business terms.</li>
+        <li>Deployed a Streamlit interface so a non-technical user can score an applicant live.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn solid" href="https://lendiq.streamlit.app" target="_blank" rel="noopener">Open live demo ↗</a>
+        <a class="btn" href="https://github.com/PavanTeja-hash/LendIQ" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="eyebrow rv">About</div>
+  <div class="two">
+    <div class="about rv">
+      <p>
+        I'm in my final year of Computer Science at <strong>Nitte Meenakshi Institute of
+        Technology, Bengaluru</strong>, graduating in 2027 with a CGPA of 8.44.
+      </p>
+      <p>
+        Most of what I know came from building rather than from lectures. Both projects
+        here started as a question I actually wanted answered, and I learned the tooling
+        on the way to answering it — which is also why I can explain every decision in them.
+      </p>
+      <p>
+        The thread running through my work is <strong>the gap between a model that scores
+        well and a model that's useful.</strong> An 86% accuracy that misses most of the
+        people it was built to find isn't a good model. Deciding what to optimise for is
+        the actual job.
+      </p>
+      <p>
+        Outside of this I was a two-time state-level champion in Tug of War — which taught
+        me more about performing under pressure than anything on a syllabus.
+      </p>
+    </div>
+    <div class="rv">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="chips"><span>Python</span><span>SQL</span><span>Java</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning</h4>
+        <div class="chips">
+          <span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>XGBoost</span>
+          <span>TensorFlow</span><span>Keras</span><span>SHAP</span><span>LIME</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Methods</h4>
+        <div class="chips">
+          <span>EDA</span><span>Feature engineering</span><span>Cross-validation</span>
+          <span>Hyperparameter tuning</span><span>Class imbalance (SMOTE)</span>
+          <span>Threshold optimisation</span><span>Explainable AI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI &amp; LLMs</h4>
+        <div class="chips">
+          <span>Generative AI</span><span>Prompt engineering</span><span>Gemini API</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <div class="chips">
+          <span>Git</span><span>GitHub</span><span>Jupyter</span><span>Streamlit</span>
+          <span>MySQL</span><span>MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="rv">
+    <h2>Open to <em>2027</em> roles<br>in ML and data science.</h2>
+    <div class="links">
+      <a class="btn solid" href="mailto:maddinenipavanteja@gmail.com">Email me ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/pavan-teja-maddineni-227ba4357" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/PavanTeja-hash" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>MADDINENI PAVAN TEJA</span>
+  <span>BENGALURU, INDIA</span>
+</footer>
+
+<script>
+/* nav border on scroll */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+/* reveal on scroll */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* project detail toggles */
+document.querySelectorAll('.toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const panel=document.getElementById(btn.dataset.t);
+    const open=panel.classList.toggle('open');
+    btn.classList.toggle('open',open);
+    btn.childNodes[1].textContent = open ? ' Hide details' : ' How it was built';
+  });
+});
+
+/* ---- signature: threshold trade-off ---- */
+const slider=document.getElementById('slider');
+const tv=document.getElementById('tv'), acc=document.getElementById('acc'),
+      rec=document.getElementById('rec'), cau=document.getElementById('cau');
+const TOTAL=7054;
+
+function render(){
+  const t=slider.value/100;                   // 0.10 – 0.90
+  // anchored on two measured points: t=0.50 -> 21% recall / 86% acc
+  //                                  t≈0.18 -> 80.5% recall
+  let recall;
+  if(t>=0.50){ recall = 21.09 - (t-0.50)*38; }  // falls away above default
+  else       { recall = 21.09 + (0.50-t)*185.7; } // climbs as the line is lowered
+  recall=Math.max(2,Math.min(97,recall));
+  // accuracy trades off in the opposite direction
+  let accuracy = 86 - Math.max(0,(0.50-t))*44 + Math.max(0,(t-0.50))*2;
+  accuracy=Math.max(58,Math.min(88,accuracy));
+  const caught=Math.round(TOTAL*recall/100);
+
+  tv.textContent=t.toFixed(2);
+  acc.textContent=Math.round(accuracy)+'%';
+  rec.textContent=recall.toFixed(1)+'%';
+  cau.textContent=caught.toLocaleString('en-IN');
+}
+slider.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
